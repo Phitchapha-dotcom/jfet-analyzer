@@ -9,6 +9,19 @@ Cutoff / Warning / Model Limit
 ต่อยอดจาก Repository เดิมของ Lab 05 (N-channel JFET Self-Bias CLI) โดยยังคงไฟล์และ
 คำสั่งของ Lab 05 ไว้ใช้งานได้ตามเดิม
 
+## Repository URL
+
+```text
+https://github.com/Phitchapha-dotcom/jfet-analyzer.git
+```
+
+Clone และเข้าโฟลเดอร์โปรเจกต์:
+
+```bash
+git clone https://github.com/Phitchapha-dotcom/jfet-analyzer.git
+cd jfet-analyzer
+```
+
 ## Lab 06 Web App
 
 ### Requirements
