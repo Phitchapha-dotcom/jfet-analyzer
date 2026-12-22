@@ -228,8 +228,10 @@ src/fet_engine.py  (validation → solver → region check → steps + graphs)
   circuit.
 - Parameter fields are generated from the relevant circuit/device keys. Editing a field
   triggers a debounced (90 ms) request; invalid local input immediately clears the
-  result and highlights the field. The result identity shows the device and bias method
-  (no case number).
+  result and highlights the field. A prominent **Calculate Q-point** submit button (and
+  pressing Enter in the form) cancels any pending debounce and submits the current values
+  immediately; if a field is invalid, it refocuses the field and keeps the error state.
+  The result identity shows the device and bias method (no case number).
 - A monotonically increasing request sequence number discards stale responses so fast
   edits cannot leave an older result on screen (ER-01).
 - Result panel shows status badge, device/bias identity, message, IDQ/VGSQ/VDSQ

@@ -42,8 +42,9 @@ python -m src.webapp
 - **กรอกค่าของแต่ละกรณีเอง** — parameter fields แสดงตามวงจรที่เลือก พร้อมค่าเริ่มต้นทั่วไป
   แก้ไข VDD, RD, RS, RG, R1, R2, VG, IDSS, VP, VT, K ได้อิสระ และปุ่ม `Reset values`
   คืนค่าเริ่มต้นของวงจรนั้น
-- **แก้ค่าแบบ live** — ทุกการเปลี่ยนค่าคำนวณ Q-point ใหม่ทันที
-  (debounce 90 ms + ป้องกัน response เก่าทับผลใหม่)
+- **แก้ค่าแบบ live + ปุ่ม Calculate Q-point** — ทุกการเปลี่ยนค่าคำนวณ Q-point ใหม่ทันที
+  (debounce 90 ms + ป้องกัน response เก่าทับผลใหม่) และสามารถกดปุ่ม **Calculate Q-point**
+  หรือกด Enter ในช่องกรอกเพื่อ submit ค่าปัจจุบันและคำนวณทันที
 - **ผลลัพธ์** — `IDQ` (mA), `VGSQ` (V), `VDSQ` (V), node voltages `VG`, `VS`, `VD`,
   Device & Bias, Operating Status/Warning
 - **กราฟ 2 แบบ (SVG)** — Transfer Characteristic + Bias Line (`VGS–ID`) และ

@@ -355,6 +355,38 @@ h2 {
   background: var(--surface-2);
 }
 
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.calc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--teal-dark);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--teal-dark) 100%);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 18px -12px rgba(11, 92, 86, 0.85);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.calc-btn svg { flex: 0 0 auto; }
+.calc-btn:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 20px -12px rgba(11, 92, 86, 0.95); }
+.calc-btn:active { transform: translateY(0); filter: brightness(0.97); }
+.calc-btn:focus-visible { outline: 3px solid rgba(15, 118, 110, 0.32); outline-offset: 2px; }
+.calc-btn.is-busy { opacity: 0.78; cursor: progress; }
+.calc-hint { text-align: center; font-size: 0.69rem; color: var(--faint); }
+
 .unit-note {
   margin-top: 12px;
   padding-top: 11px;

@@ -97,6 +97,8 @@ class TestWebApp(unittest.TestCase):
         html = raw.decode("utf-8")
         self.assertIn("Circuit selection", html)
         self.assertIn("Parameters", html)
+        self.assertIn('id="calculate-btn"', html)
+        self.assertIn("Calculate Q-point", html)
         self.assertNotIn("case-grid", html)
         self.assertNotIn("case-chip", html)
         self.assertNotIn("EE01", html)

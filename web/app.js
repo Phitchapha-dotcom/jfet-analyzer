@@ -323,6 +323,11 @@
   function setBusy(busy) {
     const targets = document.querySelectorAll('#result-card, .graphs-grid, .lower-grid');
     targets.forEach((el) => el.classList.toggle('is-busy', !!busy));
+    const calcBtn = $('#calculate-btn');
+    if (calcBtn) {
+      calcBtn.classList.toggle('is-busy', !!busy);
+      calcBtn.setAttribute('aria-busy', busy ? 'true' : 'false');
+    }
   }
 
   // ------------------------------------------------------------------
@@ -475,7 +480,16 @@
       });
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        if (state.fieldErrors.size === 0) analyze();
+        if (state.fieldErrors.size > 0) {
+          const first = Array.from(state.fieldErrors)[0];
+          const meta = PARAM_META[first];
+          showErrorState(`Enter a valid number for ${meta.symbol} (${meta.unit}).`);
+          const input = document.querySelector(`input[data-key="${first}"]`);
+          if (input) input.focus();
+          return;
+        }
+        cancelPendingRequest();
+        analyze();
       });
     }
   }

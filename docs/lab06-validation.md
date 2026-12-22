@@ -260,6 +260,9 @@ Browser verification recorded during development:
   method) with editable parameter fields. All 9 circuit combinations load with correct
   status badge, metrics, node voltages, Q labels, schematic and both SVG charts; no
   console errors.
+- The **Calculate Q-point** submit button cancels any pending debounce and submits the
+  current values immediately; verified by editing `VDD 15→20` and clicking it, which
+  updated `VDSQ 9.000→14.000 V`.
 - Changing EE02 `RG 1000→500` leaves Q unchanged; `RS 1→0.5` yields IDQ=3.056 mA,
   VGSQ=−1.528 V, VDSQ=7.361 V; `VDD 15→6` gives WARNING (IDQ=2 mA, VDSQ=0).
 - EE07 `VG=1.5` gives CUTOFF (IDQ=0, VGSQ=1.5, VDSQ=15); `VDD=5` gives WARNING
