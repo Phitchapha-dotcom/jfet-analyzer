@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>FET Bias &amp; Q-Point Analyzer · Lab 06</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="#0f766e" stroke="#5eead4" stroke-width="1.5"/>
+          <path d="M18 12v24M18 17h-5M18 24h-5M18 31h-5M18 17h8a6 6 0 0 1 6 6v2M18 31h8a6 6 0 0 0 6-6v-2" fill="none" stroke="#ecfeff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="24" r="2.4" fill="#fbbf24"/>
+        </svg>
+        <div>
+          <p class="kicker">ENG29 2121 · Computer Programming for Electrical Engineers · Lab 06</p>
+          <h1>FET Bias <span>&amp;</span> Q-Point Analyzer</h1>
+          <p class="tagline">Interactive DC analysis for N-channel JFET, d-MOSFET and e-MOSFET — transfer curve × bias line, drain load line and operating-region checks.</p>
+        </div>
+      </div>
+      <div class="top-badges" aria-label="Scope">
+        <span class="top-badge">3 FET families</span>
+        <span class="top-badge">4 bias methods</span>
+        <span class="top-badge">EE01–EE09</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="card cases-card" aria-labelledby="cases-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Required engineering cases</p>
+          <h2 id="cases-title">EE01–EE09 coverage</h2>
+        </div>
+        <p class="section-hint">Pick a preset, then edit any parameter to study sensitivity. Every result is calculated live from the current inputs.</p>
+      </div>
+      <div id="case-grid" class="case-grid" role="group" aria-label="EE01 to EE09 presets"></div>
+    </section>
+
+    <div class="workspace">
+      <aside class="left-col" aria-label="Configuration and parameters">
+        <section class="card config-card">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h2>Circuit selection</h2>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <span class="block-label" id="device-label">FET family</span>
+            <div id="device-tabs" class="segmented three" role="group" aria-labelledby="device-label"></div>
+          </div>
+
+          <div class="control-block">
+            <span class="block-label" id="bias-label">Bias method</span>
+            <div id="bias-tabs" class="segmented four" role="group" aria-labelledby="bias-label"></div>
+          </div>
+
+          <div id="model-note" class="model-note" aria-live="polite"></div>
+        </section>
+
+        <section class="card params-card">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2>Parameters</h2>
+            </div>
+            <button id="reset-btn" type="button" class="ghost-btn" title="Restore EE preset values">Reset preset</button>
+          </div>
+          <form id="params-form" autocomplete="off" novalidate>
+            <div id="params-fields"></div>
+          </form>
+          <p class="unit-note">Units: <strong>V</strong>, <strong>mA</strong>, <strong>kΩ</strong>; <strong>K</strong> in <strong>mA/V²</strong>. All voltages are referenced to circuit ground (0 V), and <strong>mA × kΩ = V</strong>.</p>
+        </section>
+      </aside>
+
+      <section class="right-col" aria-label="Analysis results">
+        <section class="card result-card" id="result-card">
+          <div id="error-banner" class="error-banner" role="alert" hidden></div>
+          <div id="result-head" class="result-head">
+            <div class="placeholder">Choose a case to begin.</div>
+          </div>
+          <div id="q-metrics" class="q-metrics"></div>
+          <div id="node-strip" class="node-strip"></div>
+          <p id="explanation" class="explanation"></p>
+        </section>
+
+        <section class="graphs-grid" aria-label="Engineering graphs">
+          <article class="card chart-card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Graph A</p>
+                <h2>Transfer Characteristic × Bias Line</h2>
+              </div>
+            </div>
+            <div id="transfer-chart" class="chart"></div>
+            <div id="transfer-legend" class="legend"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Graph B</p>
+                <h2>DC Drain Load Line</h2>
+              </div>
+            </div>
+            <div id="load-chart" class="chart"></div>
+            <div id="load-legend" class="legend"></div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="card schematic-card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Circuit</p>
+                <h2>Bias schematic</h2>
+              </div>
+              <p id="schematic-sub" class="section-hint narrow"></p>
+            </div>
+            <div id="schematic" class="schematic"></div>
+          </article>
+
+          <article class="card steps-card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Explanation</p>
+                <h2>Equation working</h2>
+              </div>
+            </div>
+            <div id="steps" class="steps"></div>
+            <div id="scope-note" class="scope-note"></div>
+          </article>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Lab 06 · FET Bias &amp; Q-Point Analyzer</span>
+      <span>N-channel DC ideal models · Shockley &amp; threshold square-law · region check on every result</span>
+    </div>
+  </footer>
+
+  <script src="/charts.js"></script>
+  <script src="/schematic.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
