@@ -36,9 +36,13 @@ python -m src.webapp
 
 ### ความสามารถหลัก
 
-- **EE01–EE09 presets** ครบ 9 Device–Bias combinations: N-channel JFET (Fixed, Self, Divider),
-  d-MOSFET (Fixed, Self, Divider), e-MOSFET (Fixed, Divider, Drain-to-Gate Feedback)
-- **แก้ค่าแบบ live** — เปลี่ยน VDD, RD, RS, RG, R1, R2, VG, IDSS, VP, VT, K แล้วคำนวณ Q-point ใหม่ทันที
+- **Circuit selection** — เลือก FET family และ Bias method ได้ครบ 9 รูปแบบ:
+  N-channel JFET (Fixed, Self, Divider), d-MOSFET (Fixed, Self, Divider),
+  e-MOSFET (Fixed, Divider, Drain-to-Gate Feedback) โดยไม่มีรายการ EE01–EE09 บนหน้าเว็บ
+- **กรอกค่าของแต่ละกรณีเอง** — parameter fields แสดงตามวงจรที่เลือก พร้อมค่าเริ่มต้นทั่วไป
+  แก้ไข VDD, RD, RS, RG, R1, R2, VG, IDSS, VP, VT, K ได้อิสระ และปุ่ม `Reset values`
+  คืนค่าเริ่มต้นของวงจรนั้น
+- **แก้ค่าแบบ live** — ทุกการเปลี่ยนค่าคำนวณ Q-point ใหม่ทันที
   (debounce 90 ms + ป้องกัน response เก่าทับผลใหม่)
 - **ผลลัพธ์** — `IDQ` (mA), `VGSQ` (V), `VDSQ` (V), node voltages `VG`, `VS`, `VD`,
   Device & Bias, Operating Status/Warning
@@ -70,6 +74,10 @@ python -m src.webapp
 | EE07 | e-MOSFET | Fixed | VDD=15, RD=2, RG=1000, VG=4, VT=2, K=1 | 4.000 | 4.000 | 7.000 |
 | EE08 | e-MOSFET | Divider | VDD=15, RD=2, RS=0.5, R1=200, R2=100, VT=2, K=0.5 | 2.000 | 4.000 | 10.000 |
 | EE09 | e-MOSFET | Feedback | VDD=12, RD=2, RG=1000, VT=2, K=1 | 4.000 | 4.000 | 4.000 |
+
+> หมายเหตุ: ตาราง EE01–EE09 นี้เป็นค่าอ้างอิงสำหรับการตรวจสอบในเอกสาร/ชุดทดสอบ
+> ส่วนหน้าเว็บจะแสดงเพียง Circuit selection (FET family + Bias method) และช่องกรอกค่า
+> โดยไม่แสดงป้าย EE01–EE09
 
 ### สมการที่ใช้
 
@@ -105,7 +113,7 @@ python -m unittest discover -s tests
 
 ครอบคลุม Lab 05 เดิม 19 tests + Lab 06 tests สำหรับ EE01–EE09, สถานะ Cutoff/Warning/Model Limit,
 การเลือกรากฟิสิกส์, ความสอดคล้องของกราฟ, sensitivity, validation และ HTTP API/static routes
-(คาดหวัง `Ran 82 tests ... OK`)
+(คาดหวัง `Ran 83 tests ... OK`)
 
 ตรวจ syntax ของ JavaScript (ถ้ามี Node.js):
 
@@ -143,7 +151,7 @@ jfet-analyzer/
 │   ├── lab06-design.md      # Lab 06 design + ER-01–ER-06 traceability (sections 01–09)
 │   ├── lab06-validation.md  # coverage, hand calculations, graphs, sensitivity, model limits
 │   ├── evidence/
-│   │   └── lab06-ee02.png   # full-page UI screenshot (default EE02 view)
+│   │   └── lab06-ui.png      # full-page UI screenshot (JFET Self-Bias default view)
 │   ├── ideas.md             # Lab 05 before AI + AI review
 │   ├── design.md            # Lab 05 requirements / data flow
 │   └── validation.md        # Lab 05 J1–J6 validation

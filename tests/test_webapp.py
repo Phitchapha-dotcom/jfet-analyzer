@@ -92,6 +92,21 @@ class TestWebApp(unittest.TestCase):
         self.assertEqual(raw, b"")
         self.assertGreater(int(headers.get("Content-Length", "0")), 0)
 
+    def test_index_uses_circuit_selection_without_ee_case_grid(self):
+        _, _, raw = self.request("GET", "/")
+        html = raw.decode("utf-8")
+        self.assertIn("Circuit selection", html)
+        self.assertIn("Parameters", html)
+        self.assertNotIn("case-grid", html)
+        self.assertNotIn("case-chip", html)
+        self.assertNotIn("EE01", html)
+        self.assertNotIn("EE02", html)
+        _, _, js = self.request("GET", "/app.js")
+        script = js.decode("utf-8")
+        self.assertNotIn("renderCaseGrid", script)
+        self.assertNotIn("case_id", script)
+        self.assertNotIn("preset", script.lower())
+
     def test_analyze_all_nine_cases_via_api(self):
         for case_id, case in CASES.items():
             with self.subTest(case=case_id):

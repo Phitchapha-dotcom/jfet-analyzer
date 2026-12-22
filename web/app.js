@@ -18,13 +18,6 @@
     return rounded.toFixed(d);
   }
 
-  function fmtTrim(value) {
-    const n = Number(value);
-    if (!Number.isFinite(n)) return '?';
-    const r = Math.abs(n) < 5e-4 ? 0 : Number(n.toFixed(3));
-    return String(r);
-  }
-
   function prettyEq(value) {
     return String(value)
       .replace(/\^2/g, '²')
@@ -46,13 +39,6 @@
     { id: 'divider', label: 'Divider', sub: 'VG & RS' },
     { id: 'feedback', label: 'Feedback', sub: 'Drain → Gate' },
   ];
-
-  const BIAS_SHORT = {
-    fixed: 'Fixed',
-    self: 'Self-Bias',
-    divider: 'Divider',
-    feedback: 'Feedback',
-  };
 
   const PARAM_META = {
     vdd: { symbol: 'VDD', name: 'Supply voltage', unit: 'V', step: 0.5, help: 'DC supply rail; enters VDD and the drain load line.' },
@@ -84,11 +70,9 @@
     cases: [],
     devices: {},
     biases: {},
-    caseMap: new Map(),
-    caseByCombo: new Map(),
+    defaultsByCombo: new Map(),
     device: 'jfet',
     bias: 'self',
-    presetId: null,
     params: {},
     fieldErrors: new Set(),
     result: null,
@@ -108,33 +92,16 @@
 
   function firstSupportedBias(device) {
     const order = ['fixed', 'self', 'divider', 'feedback'];
-    return order.find((bias) => state.caseByCombo.has(`${device}|${bias}`)) || null;
+    return order.find((bias) => state.defaultsByCombo.has(`${device}|${bias}`)) || null;
   }
 
-  function comboCase(device, bias) {
-    return state.caseByCombo.get(`${device}|${bias}`) || null;
+  function comboDefaults(device, bias) {
+    return state.defaultsByCombo.get(`${device}|${bias}`) || null;
   }
 
   // ------------------------------------------------------------------
   // Rendering controls
   // ------------------------------------------------------------------
-
-  function renderCaseGrid() {
-    const grid = $('#case-grid');
-    if (!grid) return;
-    grid.innerHTML = state.cases.map((c) => {
-      const name = `${c.device_short} · ${BIAS_SHORT[c.bias] || c.bias_label}`;
-      const sub = c.device === 'emosfet'
-        ? `VT ${fmtTrim(c.params.vt)} V · K ${fmtTrim(c.params.k)}`
-        : `IDSS ${fmtTrim(c.params.idss)} mA · VP ${fmtTrim(c.params.vp)} V`;
-      const active = c.id === state.presetId;
-      return `<button type="button" class="case-chip${active ? ' active' : ''}" data-case="${esc(c.id)}" data-device="${esc(c.device)}" aria-pressed="${active}" title="${esc(`${c.id} — ${c.title}. ${c.description}`)}">
-        <span class="case-id">${esc(c.id)}</span>
-        <span class="case-name">${esc(name)}</span>
-        <span class="case-sub">${esc(sub)}</span>
-      </button>`;
-    }).join('');
-  }
 
   function renderDeviceTabs() {
     const container = $('#device-tabs');
@@ -152,9 +119,9 @@
     if (!container) return;
     const deviceShort = state.devices[state.device] ? state.devices[state.device].short : state.device;
     container.innerHTML = BIAS_TABS.map((tab) => {
-      const supported = state.caseByCombo.has(`${state.device}|${tab.id}`);
+      const supported = state.defaultsByCombo.has(`${state.device}|${tab.id}`);
       const active = state.bias === tab.id;
-      const title = supported ? `${tab.label} for ${deviceShort}` : `${tab.label} is not one of the required Lab 06 combinations for ${deviceShort}`;
+      const title = supported ? `${tab.label} for ${deviceShort}` : `${tab.label} is not modelled for an N-channel ${deviceShort} in this analyzer`;
       return `<button type="button" class="seg-btn${active ? ' active' : ''}" data-bias="${tab.id}" aria-pressed="${active}" ${supported ? '' : 'disabled'} title="${esc(title)}">
         <span>${esc(tab.label)}</span><small>${esc(tab.sub)}</small>
       </button>`;
@@ -223,12 +190,9 @@
     rows.push('<div class="param-group-title">Device parameters</div>');
     for (const key of keys.device) rows.push(paramRowHtml(key));
     container.innerHTML = rows.join('');
-    const resetBtn = $('#reset-btn');
-    if (resetBtn) resetBtn.textContent = state.presetId ? `Reset ${state.presetId}` : 'Reset preset';
   }
 
   function renderControls() {
-    renderCaseGrid();
     renderDeviceTabs();
     renderBiasTabs();
     renderModelNote();
@@ -301,7 +265,6 @@
     head.innerHTML = `<div class="result-head-main">
       <div class="result-identity">
         <span class="status-badge ${esc(statusClass)}">${esc(result.status_label)}</span>
-        <span class="device-tag">${esc(result.case_id)}</span>
         <span class="bias-tag">${esc(result.device_label)} · ${esc(result.bias_label)}</span>
       </div>
       <p class="result-message${result.status === 'WARNING' ? ' warning-text' : ''}">${esc(result.message)}</p>
@@ -424,13 +387,12 @@
     }
   }
 
-  function loadPreset(caseObj) {
+  function loadCircuit(device, bias, defaultParams) {
     cancelPendingRequest();
     hideErrorBanner();
-    state.device = caseObj.device;
-    state.bias = caseObj.bias;
-    state.presetId = caseObj.id;
-    state.params = Object.assign({}, caseObj.params);
+    state.device = device;
+    state.bias = bias;
+    state.params = Object.assign({}, defaultParams);
     state.fieldErrors.clear();
     renderControls();
     analyze();
@@ -438,15 +400,15 @@
 
   function selectDevice(device) {
     let bias = state.bias;
-    if (!state.caseByCombo.has(`${device}|${bias}`)) bias = firstSupportedBias(device);
-    const c = comboCase(device, bias);
-    if (c) loadPreset(c);
+    if (!state.defaultsByCombo.has(`${device}|${bias}`)) bias = firstSupportedBias(device);
+    const defaults = comboDefaults(device, bias);
+    if (defaults) loadCircuit(device, bias, defaults.params);
   }
 
   function selectBias(bias) {
-    if (!state.caseByCombo.has(`${state.device}|${bias}`)) return;
-    const c = comboCase(state.device, bias);
-    if (c) loadPreset(c);
+    if (!state.defaultsByCombo.has(`${state.device}|${bias}`)) return;
+    const defaults = comboDefaults(state.device, bias);
+    if (defaults) loadCircuit(state.device, bias, defaults.params);
   }
 
   function handleFieldInput(input) {
@@ -480,15 +442,6 @@
   }
 
   function bindEvents() {
-    const caseGrid = $('#case-grid');
-    if (caseGrid) {
-      caseGrid.addEventListener('click', (event) => {
-        const btn = event.target.closest('button[data-case]');
-        if (!btn) return;
-        const c = state.caseMap.get(btn.dataset.case);
-        if (c) loadPreset(c);
-      });
-    }
     const deviceTabs = $('#device-tabs');
     if (deviceTabs) {
       deviceTabs.addEventListener('click', (event) => {
@@ -510,8 +463,8 @@
     const resetBtn = $('#reset-btn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        const c = comboCase(state.device, state.bias);
-        if (c) loadPreset(c);
+        const defaults = comboDefaults(state.device, state.bias);
+        if (defaults) loadCircuit(state.device, state.bias, defaults.params);
       });
     }
     const form = $('#params-form');
@@ -539,13 +492,12 @@
       state.cases = data.cases || [];
       state.devices = data.devices || {};
       state.biases = data.biases || {};
-      state.caseMap = new Map(state.cases.map((c) => [c.id, c]));
-      state.caseByCombo = new Map(state.cases.map((c) => [`${c.device}|${c.bias}`, c]));
-      const initial = state.caseMap.get('EE02') || state.cases[0];
-      if (!initial) throw new Error('No EE01–EE09 cases returned by server');
-      loadPreset(initial);
+      state.defaultsByCombo = new Map(state.cases.map((c) => [`${c.device}|${c.bias}`, c]));
+      const initial = state.defaultsByCombo.get('jfet|self') || state.cases[0];
+      if (!initial) throw new Error('No circuit defaults returned by server');
+      loadCircuit(initial.device, initial.bias, initial.params);
     } catch (err) {
-      showErrorState(`Could not load cases from the analysis server. Start it with "python -m src.webapp" and open the printed URL. (${err.message})`);
+      showErrorState(`Could not load circuit data from the analysis server. Start it with "python -m src.webapp" and open the printed URL. (${err.message})`);
     }
   }
 

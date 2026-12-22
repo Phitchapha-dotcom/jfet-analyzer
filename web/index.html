@@ -26,23 +26,12 @@
       <div class="top-badges" aria-label="Scope">
         <span class="top-badge">3 FET families</span>
         <span class="top-badge">4 bias methods</span>
-        <span class="top-badge">EE01–EE09</span>
+        <span class="top-badge">Live Q-point</span>
       </div>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="card cases-card" aria-labelledby="cases-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Required engineering cases</p>
-          <h2 id="cases-title">EE01–EE09 coverage</h2>
-        </div>
-        <p class="section-hint">Pick a preset, then edit any parameter to study sensitivity. Every result is calculated live from the current inputs.</p>
-      </div>
-      <div id="case-grid" class="case-grid" role="group" aria-label="EE01 to EE09 presets"></div>
-    </section>
-
     <div class="workspace">
       <aside class="left-col" aria-label="Configuration and parameters">
         <section class="card config-card">
@@ -51,6 +40,7 @@
               <p class="eyebrow">Step 1</p>
               <h2>Circuit selection</h2>
             </div>
+            <p class="section-hint narrow">Choose the FET family and bias method, then enter the circuit values.</p>
           </div>
 
           <div class="control-block">
@@ -72,7 +62,7 @@
               <p class="eyebrow">Step 2</p>
               <h2>Parameters</h2>
             </div>
-            <button id="reset-btn" type="button" class="ghost-btn" title="Restore EE preset values">Reset preset</button>
+            <button id="reset-btn" type="button" class="ghost-btn" title="Restore typical values for this circuit">Reset values</button>
           </div>
           <form id="params-form" autocomplete="off" novalidate>
             <div id="params-fields"></div>
@@ -85,7 +75,7 @@
         <section class="card result-card" id="result-card">
           <div id="error-banner" class="error-banner" role="alert" hidden></div>
           <div id="result-head" class="result-head">
-            <div class="placeholder">Choose a case to begin.</div>
+            <div class="placeholder">Select a circuit and enter its parameters to begin.</div>
           </div>
           <div id="q-metrics" class="q-metrics"></div>
           <div id="node-strip" class="node-strip"></div>
