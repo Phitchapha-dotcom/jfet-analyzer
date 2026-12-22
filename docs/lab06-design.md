@@ -220,21 +220,17 @@ src/fet_engine.py  (validation → solver → region check → steps + graphs)
 
 ### Interaction design
 
-- The page opens directly on **Circuit selection**: FET family and bias method segmented
-  controls with unsupported combinations disabled. There is no EE01–EE09 case grid; the
-  user selects the circuit topology and enters the values for each case in the parameter
-  fields. Selecting a circuit loads typical starting values for that topology, which can
-  be overwritten freely. `Reset values` restores those typical values for the selected
-  circuit.
+- Default case EE02; case chip grid for EE01–EE09; device and bias segmented controls
+  with unsupported combinations disabled; selecting a device/bias loads its preset.
 - Parameter fields are generated from the relevant circuit/device keys. Editing a field
   triggers a debounced (90 ms) request; invalid local input immediately clears the
   result and highlights the field. A prominent **Calculate Q-point** submit button (and
   pressing Enter in the form) cancels any pending debounce and submits the current values
   immediately; if a field is invalid, it refocuses the field and keeps the error state.
-  The result identity shows the device and bias method (no case number).
 - A monotonically increasing request sequence number discards stale responses so fast
   edits cannot leave an older result on screen (ER-01).
-- Result panel shows status badge, device/bias identity, message, IDQ/VGSQ/VDSQ
+- Reset restores the current preset.
+- Result panel shows status badge, case/device/bias identity, message, IDQ/VGSQ/VDSQ
   metrics, node strip (`VG`, `VS`, `VD`, region comparison), equation steps, graphs and
   schematic.
 
@@ -303,7 +299,7 @@ traceability:
 | ER-02 never confirm invalid/out-of-model results | validation errors; `CUTOFF`, `WARNING`, `MODEL_LIMIT` statuses; `verified` only for `SATURATION`; no Q-point on `MODEL_LIMIT` | `TestStatusSemantics`, `TestValidation`, `TestPhysicalRoots`, UI status behaviors |
 | ER-03 consistent units/reference | units in UI labels, `units` block in API, ground-referenced node equations | `test_units_and_reference_are_reported`, `test_node_voltages_and_identity_equations` |
 | ER-04 graph Q-point matches calculation | single engine builds curve, bias line, load line and Q markers from the same Q-point | `TestGraphsAndEquations` (marker match, curve/bias/load-line consistency), browser SVG checks |
-| ER-05 usable UI with correct schematic | responsive static UI, circuit selection (device/bias) with editable parameter fields, device/bias-aware SVG schematic | static asset/API tests (including no EE case grid), browser verification across all 9 circuit combinations, device/bias switching, warning/cutoff/model-limit states |
+| ER-05 usable UI with correct schematic | responsive static UI, case grid, segmented controls, device/bias-aware SVG schematic | static asset/API tests; browser verification across EE01–EE09, device/bias switching, warning/cutoff/model-limit states |
 | ER-06 engineering explanation/evidence, not just "AI says PASS" | explicit equation steps with substitutions, model-scope notes, validation doc with hand working and test evidence | `lab06-validation.md`, `test_equations_include_substitutions_for_each_case`, `test_cutoff_and_model_limit_explanations_are_not_just_pass` |
 
 ### Known model limits (documented in UI and docs)

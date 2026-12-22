@@ -174,8 +174,8 @@ numeric result card. Automated tests (`TestGraphsAndEquations`) verify for all E
 The browser UI was additionally checked interactively across all case chips, device/bias
 switches, parameter edits, warning/cutoff/model-limit states and Error banner behavior;
 no console errors were observed and graph markers/schematics updated with each response.
-A full-page screenshot of the default JFET Self-Bias circuit view is saved at
-[`docs/evidence/lab06-ui.png`](evidence/lab06-ui.png).
+A full-page screenshot of the default EE02 view is saved at
+[`docs/evidence/lab06-ee02.png`](evidence/lab06-ee02.png).
 
 ---
 
@@ -256,10 +256,8 @@ Open: http://localhost:8000/
 
 Browser verification recorded during development:
 
-- Web UI has no EE01–EE09 case grid; it opens on Circuit selection (FET family + bias
-  method) with editable parameter fields. All 9 circuit combinations load with correct
-  status badge, metrics, node voltages, Q labels, schematic and both SVG charts; no
-  console errors.
+- All 9 case chips (EE01–EE09) load with correct status badge, metrics, node voltages,
+  Q labels, schematic and both SVG charts; no console errors.
 - The **Calculate Q-point** submit button cancels any pending debounce and submits the
   current values immediately; verified by editing `VDD 15→20` and clicking it, which
   updated `VDSQ 9.000→14.000 V`.
@@ -269,9 +267,8 @@ Browser verification recorded during development:
   (VDSQ=−3 V); EE01 `VG=1` gives MODEL_LIMIT with `—` metrics and no Q marker.
 - Blank/non-numeric field shows "Enter a valid number for VP (V)." and clears metrics;
   reset restores EE02 to 2 mA / −2 V / 9 V.
-- Device and bias switching auto-selects a supported circuit (e.g. e-MOSFET →
-  Fixed; Feedback → e-MOSFET Feedback; JFET → Fixed), loads typical values for that
-  circuit, and disables unsupported bias buttons.
+- Device and bias switching auto-selects a supported preset (e.g. e-MOSFET →
+  EE07 Fixed; Feedback → EE09; JFET → EE01 Fixed) and disables unsupported bias buttons.
 
 ### Requirement traceability summary
 
