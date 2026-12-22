@@ -177,6 +177,20 @@ no console errors were observed and graph markers/schematics updated with each r
 A full-page screenshot of the default EE02 view is saved at
 [`docs/evidence/lab06-ee02.png`](evidence/lab06-ee02.png).
 
+### Screenshot evidence for equation verification and model limits
+
+Each image is a full-page screenshot of the running web UI showing the selected
+preset, circuit parameters, result metrics/status, both graphs with Q markers,
+schematic, and the substitution/region-check steps:
+
+| Evidence | Image | What it shows |
+|---|---|---|
+| JFET equation verification | [`lab06-evidence-jfet-ee02.png`](evidence/lab06-evidence-jfet-ee02.png) | EE02 JFET Self-Bias: Shockley substitution `ID = 8(1 + VGS/4)²` with `VGS = −ID·1` → `2.000 mA / −2.000 V / 9.000 V`, SATURATION |
+| d-MOSFET equation verification | [`lab06-evidence-dmosfet-ee04.png`](evidence/lab06-evidence-dmosfet-ee04.png) | EE04 d-MOSFET Fixed Bias with positive `VGS = +1 V`: `ID = 8(1 − 1/(−4))² = 12.500 mA`, `VDSQ = 8.750 V`, SATURATION |
+| e-MOSFET equation verification | [`lab06-evidence-emosfet-ee07.png`](evidence/lab06-evidence-emosfet-ee07.png) | EE07 e-MOSFET Fixed Bias: square-law `ID = 1(4 − 2)² = 4.000 mA`, `VDSQ = 7.000 V`, SATURATION |
+| WARNING case | [`lab06-evidence-warning-ee02-vdd6.png`](evidence/lab06-evidence-warning-ee02-vdd6.png) | EE02 with `VDD = 6 V`: `VDSQ = 0.000 V < VGS − VP = 2.000 V` → `WARNING`, not confirmed as a valid Q-point |
+| CUTOFF case | [`lab06-evidence-cutoff-ee07-vg1p5.png`](evidence/lab06-evidence-cutoff-ee07-vg1p5.png) | EE07 with `VG = 1.5 V ≤ VT = 2 V` → `CUTOFF`, `IDQ = 0.000 mA`, square-law is off |
+
 ---
 
 ## 4. Sensitivity Checks

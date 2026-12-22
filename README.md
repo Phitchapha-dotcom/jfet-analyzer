@@ -158,7 +158,12 @@ jfet-analyzer/
 │   ├── lab06-design.md      # Lab 06 design + ER-01–ER-06 traceability (sections 01–09)
 │   ├── lab06-validation.md  # coverage, hand calculations, graphs, sensitivity, model limits
 │   ├── evidence/
-│   │   └── lab06-ee02.png   # full-page UI screenshot (default EE02 view)
+│   │   ├── lab06-ee02.png                         # full-page UI screenshot (default EE02 view)
+│   │   ├── lab06-evidence-jfet-ee02.png           # equation evidence: JFET EE02
+│   │   ├── lab06-evidence-dmosfet-ee04.png        # equation evidence: d-MOSFET EE04
+│   │   ├── lab06-evidence-emosfet-ee07.png        # equation evidence: e-MOSFET EE07
+│   │   ├── lab06-evidence-warning-ee02-vdd6.png   # WARNING case: EE02 VDD=6 V
+│   │   └── lab06-evidence-cutoff-ee07-vg1p5.png   # CUTOFF case: EE07 VG=1.5 V
 │   ├── ideas.md             # Lab 05 before AI + AI review
 │   ├── design.md            # Lab 05 requirements / data flow
 │   └── validation.md        # Lab 05 J1–J6 validation
